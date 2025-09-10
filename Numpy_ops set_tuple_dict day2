@@ -1,0 +1,163 @@
+list = [1,2,3,4,4,5,5,3]
+print(list)
+list.append(55)
+list.sort()
+
+list.pop(0) #o index wale ko nikal dega
+print(list)
+
+list.remove(3)#ek iteration of 3 ko delete kr dega
+print(list)
+
+list.reverse()
+print(list)
+
+
+#list --> [ordered,  changeable,   duplicates allowed]
+
+set = {1,2,3,4,5,3}
+print(set)
+set.add(4)
+print(set)
+colors = {"red", "green", "blue", "red"}
+print(colors)         # {'red', 'green', 'blue'}
+colors.add("yellow")  # add
+colors.remove("green")
+
+
+#set--> {unordered, changeable,  no duplicates}
+
+tuple = (1,2,3,4,5)
+numbers = (1, 2, 3, 2)
+print(numbers[0])     # 1
+# numbers[0] = 10 ❌ error (immutable)
+
+
+#tuple--> (ordered, immutable/unchangeable, duplicates allowed)
+
+
+
+student = {
+        "name": "Sachin",
+        "age": 22,
+        "city": "Morena"
+}
+print(student["name"])   # Sachin
+student["age"] = 23      # update
+student["course"] = "BTech"  # add new key-value
+# dictionary--> ordered, changeable, key-value pairs.
+
+
+
+
+
+#numpy arrays-->
+1. Array Creation
+
+* `np.array([1,2,3])` → normal Python list se NumPy array banta hai.
+* `np.zeros((2,3))` → 2x3 array with all **0**.
+* `np.ones((3,3))` → 3x3 array with all **1**.
+* `np.eye(3)` → 3x3 **identity matrix**.
+* `np.arange(0,10,2)` → numbers 0 se 10 tak, step=2.
+* `np.linspace(0,1,5)` → 0 aur 1 ke beech **5 equal points**.
+* `np.random.rand(2,3)` → 2x3 array with random numbers \[0,1).
+* `np.random.randint(1,10,(2,3))` → random integers 1–9, shape (2x3).
+
+2. Array Attributes
+
+* `arr.shape` → array ka shape (rows, columns).
+* `arr.size` → total elements.
+* `arr.ndim` → number of dimensions.
+* `arr.dtype` → data type (int, float).
+
+3. Indexing & Slicing
+
+```python
+arr = np.array([10,20,30,40,50])
+arr[0]   # 10
+arr[-1]  # 50
+arr[1:4] # [20,30,40]
+ 
+2D array:
+
+python
+mat = np.array([[1,2,3],[4,5,6],[7,8,9]])
+mat[0,1]  # 2 (row 0, col 1)
+mat[:,1]  # [2,5,8] (all rows, col 1)
+mat[1,:]  # [4,5,6] (row 1, all cols)
+ 
+
+4. Basic Math Operations
+
+* `arr + 5` → sab elements me 5 add hoga.
+* `arr * 2` → sab elements 2 se multiply.
+* `arr1 + arr2` → element-wise addition.
+* `arr1 * arr2` → element-wise multiplication.
+* `np.dot(arr1, arr2)` → matrix multiplication.
+* `np.sqrt(arr)` → square root.
+* `np.exp(arr)` → exponential.
+* `np.log(arr)` → natural log.
+
+
+
+5. Aggregate Functions
+
+* `np.sum(arr)` → sum of elements.
+* `np.mean(arr)` → average.
+* `np.median(arr)` → median value.
+* `np.std(arr)` → standard deviation.
+* `np.min(arr)` / `np.max(arr)` → min & max.
+* `np.argmin(arr)` / `np.argmax(arr)` → index of min & max.
+
+ 
+
+6. Reshaping & Flattening
+
+ python
+arr = np.arange(1,13)   # [1..12]
+arr.reshape(3,4)        # 3x4 matrix
+arr.flatten()           # 1D array
+
+
+
+7. Stacking & Splitting
+
+python
+a = np.array([1,2,3])
+b = np.array([4,5,6])
+
+np.vstack((a,b))  # vertical stack
+np.hstack((a,b))  # horizontal stack
+np.split(a, 3)    # split into 3 parts
+
+
+8. Boolean Indexing
+
+python
+arr = np.array([10,15,20,25])
+arr[arr > 15]   # [20,25]
+
+
+ 9. Broadcasting
+
+python
+arr = np.array([1,2,3])
+arr + 10        # [11,12,13]
+
+
+(Auto expand small array to match big one.)
+
+ 
+
+
+10. Linear Algebra
+
+* `np.linalg.inv(mat)` → inverse of matrix.
+* `np.linalg.det(mat)` → determinant.
+* `np.linalg.eig(mat)` → eigen values & vectors.
+
+
+
+
+
+
